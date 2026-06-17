@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var stored = localStorage.getItem("tape-master-theme");
+        var theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <title>Tape Master</title>
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/theme.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="brand__icon" aria-hidden="true">▶</span>
+          <h1 class="brand__title">Tape Master</h1>
+        </div>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Переключить тему"
+          title="Переключить тему"
+        >
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" fill="currentColor" />
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="1" x2="12" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="4" y2="12" />
+              <line x1="20" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="6.34" y2="17.66" />
+              <line x1="17.66" y1="6.34" x2="19.78" y2="4.22" />
+            </g>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <main class="main">
+        <section class="cassette" aria-label="Кассета">
+          <div class="cassette__label">
+            <span class="cassette__side">A</span>
+            <span class="cassette__name">Mixtape Vol. 1</span>
+          </div>
+          <div class="cassette__window">
+            <div class="cassette__reel cassette__reel--left"></div>
+            <div class="cassette__reel cassette__reel--right"></div>
+          </div>
+          <div class="cassette__controls">
+            <button type="button" class="control-btn" id="btn-rewind" aria-label="Назад">⏪</button>
+            <button type="button" class="control-btn control-btn--primary" id="btn-play" aria-label="Воспроизведение">▶</button>
+            <button type="button" class="control-btn" id="btn-stop" aria-label="Стоп">⏹</button>
+            <button type="button" class="control-btn" id="btn-forward" aria-label="Вперёд">⏩</button>
+          </div>
+        </section>
+
+        <section class="playlist">
+          <h2 class="playlist__title">Плейлист</h2>
+          <ul class="playlist__list" id="playlist">
+            <li class="playlist__item playlist__item--active">
+              <span class="playlist__track">01. Midnight Drive</span>
+              <span class="playlist__duration">4:12</span>
+            </li>
+            <li class="playlist__item">
+              <span class="playlist__track">02. Neon Rain</span>
+              <span class="playlist__duration">3:48</span>
+            </li>
+            <li class="playlist__item">
+              <span class="playlist__track">03. Static Dreams</span>
+              <span class="playlist__duration">5:01</span>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p class="footer__status" id="status">Готов к воспроизведению</p>
+      </footer>
+    </div>
+  </body>
+</html>
