@@ -17,7 +17,7 @@
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", theme === "dark" ? "#0c0a09" : "#f4f1ea");
+      meta.setAttribute("content", theme === "dark" ? "#0f172a" : "#2b7de9");
     }
   }
 
@@ -55,7 +55,35 @@
     });
   }
 
+  function updateToggleLabel(toggle, theme) {
+    toggle.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Включить светлую тему" : "Включить тёмную тему"
+    );
+    toggle.setAttribute(
+      "title",
+      theme === "dark" ? "Включить светлую тему" : "Включить тёмную тему"
+    );
+  }
+
+  function bindToggle() {
+    const toggle = document.getElementById("theme-toggle");
+    if (!toggle) return;
+
+    updateToggleLabel(toggle, getCurrentTheme());
+
+    toggle.addEventListener("click", () => {
+      updateToggleLabel(toggle, toggleTheme());
+    });
+  }
+
   initTheme();
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindToggle);
+  } else {
+    bindToggle();
+  }
 
   window.TapeMasterTheme = {
     getCurrentTheme,
